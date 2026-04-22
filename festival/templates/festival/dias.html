@@ -1,0 +1,16 @@
+{% extends 'festival/layout.html' %}
+
+{% block content %}
+
+{% for dia in dias %}
+  <h3>{{ dia.data }}</h3>
+  <ul>
+    {% for concerto in dia.concertos.all %}
+      <li>
+        <a href="{% url 'festival:concerto' concerto.id %}">
+            {{ concerto.hora }} - {{ concerto.banda.nome }}
+        </a>
+      </li>
+    {% endfor %} </ul>
+{% endfor %} 
+{% endblock %}
